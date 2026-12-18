@@ -4,8 +4,14 @@
 import os
 import uvicorn
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 
-mcp = FastMCP("Simple Server")
+mcp = FastMCP(
+    "Simple Server",
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=False,
+    ),
+)
 
 
 @mcp.tool()
@@ -30,7 +36,6 @@ def main():
     print(f"PORT: {port}")
     print("MCP SSE endpoint will be available at the server URL + /sse")
 
-    # Для продакшена (Render/Railway) используем прямое управление uvicorn
     if host == "0.0.0.0" or os.getenv("RAILWAY_ENVIRONMENT"):
         print("🚀 PRODUCTION MODE: Using FastMCP's SSE app directly")
 
