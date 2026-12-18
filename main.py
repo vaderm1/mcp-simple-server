@@ -35,11 +35,10 @@ def main():
         print("🚀 PRODUCTION MODE: Using FastMCP's SSE app directly")
 
         try:
-            # Получаем SSE-приложение от FastMCP
-            app = mcp.http_app(transport="sse")
+            app = mcp.sse_app()
 
             if app is None:
-                raise AttributeError("http_app(transport='sse') returned None")
+                raise AttributeError("sse_app() returned None")
 
             print("✅ SUCCESS: Got SSE app from FastMCP!")
             print(f"App type: {type(app)}")
@@ -51,7 +50,6 @@ def main():
             print(f"❌ Could not get SSE app: {e}")
             print("🔄 Falling back to FastMCP default...")
 
-            # Fallback: запуск через сам FastMCP
             mcp.run(transport="sse")
     else:
         print("🏠 LOCAL DEVELOPMENT: Using FastMCP default")
